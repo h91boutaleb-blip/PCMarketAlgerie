@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — PC Market Algérie</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; font-family: Arial, sans-serif; color: #172033; background: #f4f7fb; }
+    main { max-width: 760px; margin: 20px auto; }
+    .card { margin: 16px 0; padding: 20px; border-radius: 12px; background: white; box-shadow: 0 4px 16px #102a4312; }
+    label { display: block; margin: 12px 0 6px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 11px; border: 1px solid #bcccdc; border-radius: 7px; font: inherit; }
+    textarea { min-height: 90px; resize: vertical; }
+    button, .button { display: inline-block; margin: 8px 6px 0 0; padding: 10px 13px; border: 0; border-radius: 7px; background: #087f5b; color: white; font-weight: bold; text-decoration: none; cursor: pointer; }
+    .danger { background: #b42318; }
+    .secondary { background: #334e68; }
+    .product { padding: 14px 0; border-bottom: 1px solid #d9e2ec; }
+    .warning { color: #9a3412; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">← Retour à la boutique</a></p>
+
+    <section id="login" class="card">
+      <h1>Administration</h1>
+      <p class="warning">Verrouillage simple uniquement : il ne sécurise pas réellement une page publique.</p>
+      <form id="login-form">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Entrer</button>
+      </form>
+      <p id="login-error" class="warning" role="alert"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <section class="card">
+        <h1>Gestion des produits</h1>
+        <p>Les changements sont enregistrés dans ce navigateur seulement. Ils ne sont pas publiés automatiquement pour les visiteurs.</p>
+        <button id="logout" class="secondary" type="button">Se déconnecter</button>
+      </section>
+
+      <section class="card">
+        <h2 id="form-title">Ajouter un produit</h2>
+        <form id="product-form">
+          <input id="product-id" type="hidden">
+
+          <label for="name">Nom du produit</label>
+          <input id="name" required>
+
+          <label for="price">Prix en DA</label>
+          <input id="price" type="number" min="0" step="1" required>
+
+          <label for="description">Caractéristiques / description</label>
+          <textarea id="description"></textarea>
+
+          <button type="submit">Enregistrer</button>
+          <button id="cancel-button" class="secondary" type="button" hidden>Annuler</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Produits enregistrés sur cet appareil</h2>
+        <div id="product-list"></div>
+        <button id="download-button" class="secondary" type="button">Télécharger la liste JSON</button>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    // Remplace cette valeur par un nouveau mot de passe temporaire.
+    // Sur GitHub Pages, ce texte est public et le verrou est contournable.
+    const ADMIN_PASSWORD = "CHANGE_MOI";
+
+    const DEFAULT_PRODUCTS = [{
+      id: "elitebook-830-g6",
+      name: "HP EliteBook 830 G6",
+      price: 57000,
+      description: "Caractéristiques à compléter. Contactez-nous pour plus d’informations."
+    }];
+
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("pcmarket_products"));
+        return Array.isArray(saved) ? saved : DEFAULT_PRODUCTS;
+      } catch {
+        return DEFAULT_PRODUCTS;
+      }
+    }
+
+    let products = loadProducts();
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function formatPrice(value) {
+      return Number(value).toLocaleString("fr-FR") + " DA";
+    }
+
+    document.getElementById("login-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const entered = document.getElementById("password").value;
+
+      if (entered === ADMIN_PASSWORD) {
+        document.getElementById("login").hidden = true;
+        document.getElementById("dashboard").hidden = false;
+        document.getElementById("login-error").textContent = "";
+        renderList();
+      } else {
+        document.getElementById("login-error").textContent = "Mot de passe incorrect.";
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", () => {
+      document.getElementById("dashboard").hidden = true;
+      document.getElementById("login").hidden = false;
+      document.getElementById("password").value = "";
+    });
+
+    function saveProducts() {
+      localStorage.setItem("pcmarket_products", JSON.stringify(products));
+      renderList();
+    }
+
+    function renderList() {
+      const list = document.getElementById("product-list");
+
+      if (!products.length) {
+        list.innerHTML = "<p>Aucun produit.</p>";
+        return;
+      }
+
+      list.innerHTML = products.map(product => `
+        <div class="product">
+          <strong>${escapeHTML(product.name)}</strong>
+          — ${formatPrice(product.price)}
+          <p>${escapeHTML(product.description || "")}</p>
+          <button type="button" data-edit="${escapeHTML(product.id)}">Modifier</button>
+          <button class="danger" type="button" data-delete="${escapeHTML(product.id)}">Supprimer</button>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-edit]").forEach(button => {
+        button.addEventListener("click", () => editProduct(button.dataset.edit));
+      });
+
+      list.querySelectorAll("[data-delete]").forEach(button => {
+        button.addEventListener("click", () => deleteProduct(button.dataset.delete));
+      });
+    }
+
+    document.getElementById("product-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const id = document.getElementById("product-id").value || `product-${Date.now()}`;
+      const product = {
+        id,
+        name: document.getElementById("name").value.trim(),
+        price: Number(document.getElementById("price").value),
+        description: document.getElementById("description").value.trim()
+      };
+
+      const index = products.findIndex(item => item.id === id);
+      if (index >= 0) products[index] = product;
+      else products.push(product);
+
+      saveProducts();
+      resetForm();
+    });
+
+    function editProduct(id) {
+      const product = products.find(item => item.id === id);
+      if (!product) return;
+
+      document.getElementById("product-id").value = product.id;
+      document.getElementById("name").value = product.name;
+      document.getElementById("price").value = product.price;
+      document.getElementById("description").value = product.description || "";
+      document.getElementById("form-title").textContent = "Modifier un produit";
+      document.getElementById("cancel-button").hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Supprimer ce produit ?")) return;
+      products = products.filter(item => item.id !== id);
+      saveProducts();
+      resetForm();
+    }
+
+    function resetForm() {
+      document.getElementById("product-form").reset();
+      document.getElementById("product-id").value = "";
+      document.getElementById("form-title").textContent = "Ajouter un produit";
+      document.getElementById("cancel-button").hidden = true;
+    }
+
+    document.getElementById("cancel-button").addEventListener("click", resetForm);
+
+    document.getElementById("download-button").addEventListener("click", () => {
+      const file = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "produits-pcmarket.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
