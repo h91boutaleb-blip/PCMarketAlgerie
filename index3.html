@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071a33">
+<title>PC Market Algerie – PC portables à réserver sur WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#071a33;--g2:#1a7bff;--wa:#25d366;--bg:#f3f6fa;--s:#fff;--ink:#0b1424;--mute:#586579;--line:#dbe3ee;--amb:#b26a00;--red:#c8102e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.brand,.price{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid #1d6bff;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.wa{background:var(--wa);color:#06210f;display:block;width:100%}
+.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600;padding:9px 14px;display:block;width:100%}
+.btn.gps{background:#eef4fc;color:var(--g2);border:1px solid var(--g2);font-size:13px;padding:8px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.hero{background:var(--g);color:#eef4fc;padding-top:env(safe-area-inset-top,0px)}
+.hero .top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.ghost{border:1px solid rgba(255,255,255,.4);color:#fff;padding:9px 16px;font-weight:600;background:transparent}
+.hero-in{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;align-items:center;padding:30px 20px 56px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.04em}
+.hero p{max-width:44ch;font-size:18px;color:#bcd0ea;margin:20px 0 28px}
+.cta{background:var(--wa);color:#06210f;padding:15px 26px;font-size:17px}
+.logo{width:46px;height:46px;border-radius:50%;object-fit:cover;margin-inline-end:12px}
+.brandline{display:flex;align-items:center}
+.cover{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.trust{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:0;margin:26px 0 8px}
+.trust li{border-inline-start:4px solid var(--g2);padding:4px 14px;color:var(--mute);font-size:15px}
+.trust b{display:block;color:var(--ink);font-size:16px}
+h2{font-size:34px;letter-spacing:-.03em;margin:34px 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--s);padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--g);color:#fff;border-color:var(--g)}
+.field{border:1px solid var(--line);background:var(--s);color:var(--ink);padding:10px 12px;border-radius:8px;font:inherit;min-width:0}
+.bar .field{flex:1 1 170px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;padding-bottom:100px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:4/3;background:#e8eef6;display:grid;place-items:center;color:var(--g2);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:contain;background:#f8fbff;cursor:zoom-in;transition:opacity .2s}
+.shot img:hover{opacity:.9}
+.shot svg{width:46%;height:auto}
+.body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.specs{color:var(--mute);font-size:14.5px;margin:0}
+.meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:6px}
+.price{font-weight:800;font-size:25px}
+.stock{font-size:13px;font-weight:700;color:#12805c}
+.stock.cmd{color:var(--amb)}
+.empty{grid-column:1/-1;color:var(--mute);padding:30px 0}
+.fab{position:fixed;inset-inline-end:16px;bottom:16px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:700 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .15s ease;z-index:15}
+.sheet{position:fixed;inset:0;display:none;background:rgba(5,15,10,.55);z-index:20}
+.sheet.on{display:flex;justify-content:flex-end}
+.panel{background:var(--s);width:min(440px,100%);height:100%;padding:20px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.panel header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel h2{margin:0;font-size:28px}
+.panel header .btn{width:auto}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.line b{display:block}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--s);font-size:18px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:20px}
+.note{color:var(--mute);font-size:14px;margin:0}
+.success-msg{display:none;background:#d1fae5;color:#065f46;padding:12px;border-radius:8px;font-size:14px;text-align:center;font-weight:600;margin-bottom:10px}
+.success-msg.on{display:block}
+footer{background:var(--g);color:#bcd0ea;padding:26px 0 90px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.subscribe-box{display:flex;gap:6px;align-items:center;max-width:100%;margin-top:10px}
+.subscribe-box input{border-radius:6px;border:0;padding:6px 10px;font-size:13px;width:160px}
+.subscribe-box button{background:var(--wa);color:#06210f;border:0;border-radius:6px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+#admin,#login{position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto}
+#admin .in,#login .in{max-width:720px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+#login .in{max-width:420px;margin-top:12vh}
+.arow{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding:14px 0}
+.arow>:nth-child(-n+2),.prow{grid-column:1/-1}
+.arow label{display:flex;gap:6px;align-items:center;flex-direction:column;font-size:13px;font-weight:600;color:var(--mute)}
+.arow label .field{margin-top:2px;width:100%}
+.prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prow input[type=file]{flex:1;min-width:0;font-size:13px}
+.prow .btn{width:auto}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#e8eef6}
+.p-info{flex:1 0 100%;font-size:12px;color:var(--mute)}
+.panel .field{width:100%}
+textarea.field{resize:vertical;min-height:70px}
+.panel label{font-size:14px;font-weight:600;margin-bottom:-8px}
+.ferr{color:var(--red);font-size:14px;margin:0;min-height:1.3em}
+html[lang=ar] body,html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .brand,html[lang=ar] .price,html[lang=ar] button,html[lang=ar] input,html[lang=ar] textarea,html[lang=ar] select{font-family:"Cairo",system-ui,sans-serif}
+html[lang=ar] *{letter-spacing:0!important}
+html[lang=ar] h1{line-height:1.25}
+
+/* GALERIE MULTI-PHOTOS & ZOOM */
+.gallery{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.gallery img{width:100%;height:100%;object-fit:contain;background:#f8fbff;display:block;cursor:zoom-in}
+.gallery .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(7,26,51,.75);color:#fff;border:0;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:grid;place-items:center;opacity:0;transition:opacity .2s;z-index:2}
+.gallery:hover .nav{opacity:1}
+.gallery .nav.prev{left:6px}
+.gallery .nav.next{right:6px}
+.gallery .dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:4px;pointer-events:none}
+.gallery .dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid rgba(0,0,0,.2)}
+.gallery .dots span.on{background:#1a7bff}
+
+/* MODALE ZOOM AVEC NAVIGATION */
+.zoom-modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;display:none;align-items:center;justify-content:center;cursor:zoom-out;backdrop-filter:blur(4px)}
+.zoom-modal.on{display:flex}
+.zoom-modal img{max-width:95vw;max-height:90vh;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:8px;cursor:default;user-select:none}
+.zoom-modal .close-zoom{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer;display:grid;place-items:center;line-height:1;transition:background .2s;z-index:102}
+.zoom-modal .close-zoom:hover{background:rgba(255,255,255,.4)}
+.zoom-modal .nav-zoom{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;width:50px;height:50px;border-radius:50%;font-size:30px;cursor:pointer;display:grid;place-items:center;z-index:102;transition:background .2s}
+.zoom-modal .nav-zoom:hover{background:rgba(255,255,255,.4)}
+.zoom-modal .nav-zoom.prev{left:20px}
+.zoom-modal .nav-zoom.next{right:20px}
+.zoom-counter{position:absolute;bottom:20px;color:#fff;background:rgba(0,0,0,.5);padding:6px 16px;border-radius:20px;font-size:14px;z-index:102}
+
+@media(max-width:760px){.hero-in{grid-template-columns:1fr}}
+@media(max-width:600px){
+ body{font-size:15px}
+ .wrap{padding:0 14px}
+ .hero .top{padding:12px 0;gap:8px}
+ .logo{width:38px;height:38px;margin-inline-end:8px}
+ .brand{font-size:17px}
+ .ghost{padding:8px 11px;font-size:14px}
+ .hero-in{padding:14px 14px 30px;gap:20px}
+ .hero h1{font-size:34px}
+ .hero p{font-size:16px;margin:14px 0 20px}
+ .cta{display:block;width:100%;padding:14px}
+ .cover{border-radius:12px}
+ .trust{grid-template-columns:1fr;gap:8px;margin:18px 0 0}
+ h2{font-size:26px;margin:24px 0 12px}
+ #chips{flex-wrap:nowrap!important;overflow-x:auto;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+ .chip{white-space:nowrap;flex:0 0 auto}
+ .bar .field,#sort{flex:1 1 100%!important}
+ .field{font-size:16px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px;padding-bottom:90px}
+ .body{padding:10px;gap:6px}
+ .card h3{font-size:16px}
+ .specs{font-size:12.5px}
+ .price{font-size:18px}
+ .stock{font-size:11.5px}
+ .meta{flex-direction:column;align-items:flex-start;gap:2px}
+ .btn{padding:11px 8px;font-size:14px}
+ .btn.alt{padding:8px;font-size:13px}
+ .fab{inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));text-align:center}
+ .sheet.on{justify-content:stretch}
+ .panel{width:100%;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+ .qty button{width:40px;height:40px}
+ .arow{grid-template-columns:1fr}
+ footer{padding-bottom:90px; flex-direction:column; text-align:center;}
+ .gallery .nav{opacity:1;width:26px;height:26px}
+ .zoom-modal .nav-zoom{width:40px;height:40px;font-size:24px;background:rgba(255,255,255,.3)}
+ .zoom-modal .nav-zoom.prev{left:10px}
+ .zoom-modal .nav-zoom.next{right:10px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="top"><span class="brandline"><img class="logo" id="logo" alt=""><span class="brand" id="brand">PC Market Algerie</span></span><span style="display:flex;gap:8px"><button class="btn ghost" id="lang" type="button">العربية</button><button class="btn ghost" id="contact" type="button" data-i="contact">Nous écrire</button></span></div>
+  </div>
+  <div class="wrap hero-in">
+    <div>
+      <h1 data-i="h1">Votre PC portable, réservé en un message.</h1>
+      <p data-i="hp">Choisissez un modèle, indiquez vos coordonnées, et WhatsApp s'ouvre avec votre demande déjà écrite. Aucun paiement en ligne.</p>
+      <a class="btn cta" href="#catalogue" data-i="cta">Voir les PC</a>
+    </div>
+    <img class="cover" id="cover" alt="La boutique PC Market Algérie">
+  </div>
+</section>
+
+<div class="wrap">
+  <ul class="trust">
+    <li><b data-i="t1">Aucun paiement en ligne</b><span data-i="t1d">Vous réservez, puis on confirme ensemble.</span></li>
+    <li><b data-i="t2">Réponse sur WhatsApp</b><span data-i="t2d">Disponibilité et prix confirmés par message.</span></li>
+    <li><b data-i="t3">Message déjà écrit</b><span data-i="t3d">Vous n'avez qu'à l'envoyer.</span></li>
+  </ul>
+
+  <section id="catalogue">
+    <h2 data-i="h2c">Nos PC portables</h2>
+    <div class="bar">
+      <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Catégories"></div>
+      <input class="field" id="q" type="search" placeholder="Rechercher une marque ou un modèle" data-ip="phq" aria-label="Rechercher">
+      <select class="field" id="sort" aria-label="Trier" style="flex:0 1 170px"><option value="" data-i="sortdef">Tri par défaut</option><option value="asc" data-i="sortasc">Prix croissant</option><option value="desc" data-i="sortdesc">Prix décroissant</option></select>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <span id="fname"></span>
+      <span data-i="fnote">Prix et stocks confirmés sur WhatsApp.</span>
+      <a href="#admin" style="color:inherit; font-size:12px; opacity:0.7;" data-i="adm">Accès gérant</a>
+    </div>
+    <div>
+      <span data-i="sub_title" style="font-size:13px; font-weight:600; color:#fff;">Recevez nos nouveautés</span>
+      <div class="subscribe-box">
+        <input type="tel" id="sub-phone" placeholder="Votre numéro (ex: 05...)" data-ip="sub_ph">
+        <button type="button" id="btn-sub" data-i="sub_btn">S'abonner</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button">Ma sélection (0)</button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ma sélection">
+  <div class="panel">
+    <header><h2 data-i="sel">Ma sélection</h2><button class="btn alt" id="close" type="button" data-i="close">Fermer</button></header>
+    <div id="lines"></div>
+    <div class="total"><span data-i="total">Total</span><span id="total">0 DA</span></div>
+    <p class="note" data-i="formnote">Remplissez vos informations pour continuer. Tous les champs sont obligatoires.</p>
+    <label for="nom" data-i="f_nom">Nom</label><input class="field" id="nom" autocomplete="family-name">
+    <label for="prenom" data-i="f_prenom">Prénom</label><input class="field" id="prenom" autocomplete="given-name">
+    <label for="tel" data-i="f_tel">Numéro de téléphone</label><input class="field" id="tel" type="tel" inputmode="tel" autocomplete="tel">
+    
+    <label for="adr" data-i="l_adr">Adresse exacte</label>
+    <div style="display:flex;gap:8px;">
+       <textarea class="field" id="adr" autocomplete="street-address" style="flex:1;"></textarea>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:-4px;">
+       <button class="btn gps" id="btn-gps" type="button" style="flex:1;">📍 <span data-i="gps_btn">Ma position GPS</span></button>
+       <a class="btn gps" href="https://www.google.com/maps" target="_blank" style="flex:1; text-decoration:none;">🗺️ <span data-i="map_btn">Google Maps</span></a>
+    </div>
+    <p class="note" id="gps-status" style="font-size:12px; color:var(--g2); min-height:16px;"></p>
+
+    <p class="ferr" id="ferr" role="alert"></p>
+    <div id="success-msg" class="success-msg"></div>
+    
+    <button class="btn wa" id="send" type="button" data-i="go">Réserver</button>
+    <p class="note" data-i="note2">En cliquant sur "Réserver", vous serez redirigé vers WhatsApp pour envoyer le message.</p>
+  </div>
+</div>
+
+<!-- MODALE ZOOM AVEC NAVIGATION -->
+<div class="zoom-modal" id="zoom-modal">
+  <button class="close-zoom" type="button">&times;</button>
+  <button class="nav-zoom prev" type="button" id="zoom-prev">‹</button>
+  <img id="zoom-img" src="" alt="Zoom">
+  <button class="nav-zoom next" type="button" id="zoom-next">›</button>
+  <div class="zoom-counter" id="zoom-counter"></div>
+</div>
+
+<div id="login" hidden>
+  <div class="in">
+    <h2 style="margin:0" data-i="login_title">Accès gérant</h2>
+    <label class="note" for="lpw" data-i="login_pw">Mot de passe</label><input class="field" id="lpw" type="password" autocomplete="current-password">
+    <p class="ferr" id="lerr" role="alert"></p>
+    <button class="btn wa" id="lgo" type="button" data-i="login_btn">Entrer</button>
+    <button class="btn alt" id="lcancel" type="button" data-i="login_back">Retour au site</button>
+  </div>
+</div>
+
+<div id="admin" hidden>
+  <div class="in">
+    <header style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0" data-i="adm_title">Espace gérant</h2><button class="btn alt" id="aclose" type="button" style="width:auto" data-i="close">Fermer</button></header>
+    <p class="note" data-i="adm_note">Modifiez vos produits, puis téléchargez le site mis à jour et remplacez le fichier <b>index.html</b> sur votre hébergement.</p>
+    <label class="note" for="shopname" data-i="adm_name">Nom de la boutique</label><input class="field" id="shopname">
+    <label class="note" for="shopwa" data-i="adm_wa">Numéro WhatsApp (ex. 33695112254)</label><input class="field" id="shopwa" inputmode="numeric">
+    <label class="note" for="logoin" data-i="adm_logo">Photo de profil (logo)</label><input id="logoin" type="file" accept="image/*">
+    <label class="note" for="coverin" data-i="adm_cover">Photo de couverture du site</label><input id="coverin" type="file" accept="image/*">
+    <label class="note" for="newpw" data-i="adm_pw">Nouveau mot de passe gérant (vide = inchangé)</label><input class="field" id="newpw" type="password" autocomplete="new-password">
+    
+    <!-- LISTE DES ABONNÉS -->
+    <div style="background:#eef4fc; padding:12px; border-radius:8px; margin-top:10px;">
+      <b style="font-size:14px; color:var(--g2);">📱 Abonnés aux notifications (<span id="sub-count">0</span>)</b>
+      <div id="sub-list" style="margin-top:8px; font-size:13px; max-height:120px; overflow-y:auto;"></div>
+      <button class="btn alt" id="btn-clear-subs" type="button" style="margin-top:8px; font-size:12px; padding:6px;">Effacer la liste</button>
+    </div>
+
+    <div id="alist" style="margin-top:15px;"></div>
+    <button class="btn alt" id="aadd" type="button" data-i="adm_add">Ajouter un PC</button>
+    <button class="btn wa" id="adl" type="button" data-i="adm_dl">Télécharger le site mis à jour</button>
+  </div>
+</div>
+
+<script type="application/json" id="data">
+{
+  "shopName": "PC Market Algerie",
+  "whatsapp": "33695112254",
+  "password": "admin123",
+  "logo": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%231a7bff'/><text x='50' y='62' text-anchor='middle' font-size='34' font-family='system-ui' font-weight='800' fill='white'>PC</text></svg>",
+  "cover": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'><rect width='1200' height='700' fill='%231a7bff'/><text x='600' y='340' text-anchor='middle' font-size='80' font-family='system-ui' font-weight='800' fill='white'>PC PORTABLES</text><text x='600' y='420' text-anchor='middle' font-size='36' font-family='system-ui' fill='white'>Haute performance - Garantie - Livraison</text></svg>",
+  "products": [
+    {"id":"p1","name":"Lenovo ThinkPad T14","price":85000,"cat":"Lenovo","stock":"Disponible","desc":"i5, 16 Go RAM, 512 Go SSD","photos":[]},
+    {"id":"p2","name":"HP EliteBook 840","price":95000,"cat":"HP","stock":"Disponible","desc":"i7, 16 Go RAM, 512 Go SSD","photos":[]},
+    {"id":"p3","name":"Dell Latitude 5420","price":78000,"cat":"Dell","stock":"Commander","desc":"i5, 8 Go RAM, 256 Go SSD","photos":[]},
+    {"id":"p4","name":"MacBook Air M2","price":185000,"cat":"Apple","stock":"Disponible","desc":"8 Go RAM, 256 Go SSD, 13 pouces","photos":[]}
+  ],
+  "subscribers": []
+}
+</script>
+
+<script>
+"use strict";
+
+// --- TRADUCTIONS ---
+const i18n = {
+  fr: {
+    h1: "Votre PC portable, réservé en un message.",
+    hp: "Choisissez un modèle, indiquez vos coordonnées, et WhatsApp s'ouvre avec votre demande déjà écrite. Aucun paiement en ligne.",
+    cta: "Voir les PC", contact: "Nous écrire", t1: "Aucun paiement en ligne", t1d: "Vous réservez, puis on confirme ensemble.",
+    t2: "Réponse sur WhatsApp", t2d: "Disponibilité et prix confirmés par message.", t3: "Message déjà écrit", t3d: "Vous n'avez qu'à l'envoyer.",
+    h2c: "Nos PC portables", phq: "Rechercher une marque ou un modèle", sortdef: "Tri par défaut", sortasc: "Prix croissant", sortdesc: "Prix décroissant",
+    fnote: "Prix et stocks confirmés sur WhatsApp.", adm: "Accès gérant", sel: "Ma sélection", close: "Fermer", total: "Total",
+    formnote: "Remplissez vos informations pour continuer. Tous les champs sont obligatoires.",
+    f_nom: "Nom", f_prenom: "Prénom", f_tel: "Numéro de téléphone", l_adr: "Adresse exacte (rue, numéro, commune, wilaya)",
+    gps_btn: "Ma position GPS", map_btn: "Maps", gps_loading: "Récupération de la position...", gps_err: "Erreur GPS.",
+    go: "Réserver", note2: "En cliquant sur Réserver, vous serez redirigé vers WhatsApp pour envoyer le message.",
+    login_title: "Accès gérant", login_pw: "Mot de passe", login_btn: "Entrer", login_back: "Retour au site",
+    adm_title: "Espace gérant", adm_note: "Modifiez vos produits, puis téléchargez le site mis à jour et remplacez le fichier index.html sur votre hébergement.",
+    adm_name: "Nom de la boutique", adm_wa: "Numéro WhatsApp (ex. 33695112254)", adm_logo: "Photo de profil (logo)", adm_cover: "Photo de couverture du site",
+    adm_pw: "Nouveau mot de passe gérant (vide = inchangé)", adm_add: "Ajouter un PC", adm_dl: "Télécharger le site mis à jour",
+    empty: "Aucun PC ne correspond à votre recherche.", cart_empty: "Votre sélection est vide.", add_btn: "Ajouter à ma sélection", cmd_btn: "Commander",
+    err_all: "Tous les champs sont obligatoires.", err_tel: "Numéro de téléphone invalide.", err_cart: "Votre sélection est vide.",
+    msg_hello: "Bonjour", msg_res: "Je souhaite réserver :", msg_total: "Total estimé :", msg_coord: "Mes coordonnées :", msg_name: "Nom :", msg_tel: "Téléphone :", msg_addr: "Adresse :",
+    msg_thanks: "Merci pour votre réservation ! 🙏", msg_wait: "Veuillez patienter pendant que nous vérifions la disponibilité en stock.", msg_confirm: "Nous vous confirmerons votre commande très rapidement. À bientôt ! ✨",
+    success_text: "✅ Votre demande a été préparée ! Veuillez l'envoyer sur WhatsApp.",
+    sub_title: "Recevez nos nouveautés", sub_ph: "Votre numéro (ex: 05...)", sub_btn: "S'abonner"
+  },
+  ar: {
+    h1: "حاسوبك المحمول، احجزه في رسالة واحدة.",
+    hp: "اختر موديلاً، أدخل معلوماتك، وسيفتح واتساب برسالتك جاهزة. لا يوجد دفع إلكتروني.",
+    cta: "شاهد الأجهزة", contact: "اتصل بنا", t1: "بدون دفع إلكتروني", t1d: "أنت تحجز، ونحن نؤكد معاً.",
+    t2: "الرد على واتساب", t2d: "التوفر والسعر مؤكدان برسالة.", t3: "الرسالة جاهزة", t3d: "كل ما عليك فعله هو الإرسال.",
+    h2c: "أجهزة الكمبيوتر المحمولة", phq: "ابحث عن علامة تجارية أو موديل", sortdef: "الترتيب الافتراضي", sortasc: "السعر من الأقل للأعلى", sortdesc: "السعر من الأعلى للأقل",
+    fnote: "الأسعار والمخزون مؤكدة على واتساب.", adm: "دخول المسؤول", sel: "اختياراتي", close: "إغلاق", total: "المجموع",
+    formnote: "املأ معلوماتك للمتابعة. جميع الحقول إلزامية.",
+    f_nom: "اللقب", f_prenom: "الاسم", f_tel: "رقم الهاتف", l_adr: "العنوان الدقيق (الشارع، الرقم، البلدية، الولاية)",
+    gps_btn: "موقعي GPS", map_btn: "الخريطة", gps_loading: "جاري تحديد الموقع...", gps_err: "خطأ في تحديد الموقع.",
+    go: "احجز الآن", note2: "بالضغط على احجز الآن، سيتم توجيهك إلى واتساب لإرسال الرسالة.",
+    login_title: "دخول المسؤول", login_pw: "كلمة المرور", login_btn: "دخول", login_back: "العودة للموقع",
+    adm_title: "مساحة المسؤول", adm_note: "قم بتعديل منتجاتك، ثم قم بتنزيل الموقع المحدث واستبدل ملف index.html على استضافتك.",
+    adm_name: "اسم المتجر", adm_wa: "رقم واتساب (مثال 33695112254)", adm_logo: "صورة الملف الشخصي (الشعار)", adm_cover: "صورة غلاف الموقع",
+    adm_pw: "كلمة مرور جديدة (اتركها فارغة لعدم التغيير)", adm_add: "إضافة جهاز", adm_dl: "تنزيل الموقع المحدث",
+    empty: "لا يوجد جهاز يطابق بحثك.", cart_empty: "اختياراتك فارغة.", add_btn: "أضف إلى اختياراتي", cmd_btn: "اطلب",
+    err_all: "جميع الحقول إلزامية.", err_tel: "رقم هاتف غير صالح.", err_cart: "اختياراتك فارغة.",
+    msg_hello: "مرحباً", msg_res: "أرغب في حجز :", msg_total: "المجموع التقديري :", msg_coord: "معلوماتي :", msg_name: "اللقب والاسم :", msg_tel: "الهاتف :", msg_addr: "العنوان :",
+    msg_thanks: "شكراً لك على الحجز! 🙏", msg_wait: "يرجى الانتظار بينما نتحقق من توفر المخزون.", msg_confirm: "سنؤكد لك طلبك في أقرب وقت ممكن. إلى اللقاء! ✨",
+    success_text: "✅ تم تجهيز طلبك! يرجى إرساله على واتساب.",
+    sub_title: "اشترك ليصلك جديدنا", sub_ph: "رقمك (مثال: 05...)", sub_btn: "اشترك"
+  }
+};
+
+let currentLang = 'fr';
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('lang').textContent = lang === 'fr' ? 'العربية' : 'Français';
+  
+  const t = i18n[lang];
+  document.querySelectorAll('[data-i]').forEach(el => {
+    const key = el.getAttribute('data-i');
+    if (t[key]) el.textContent = t[key];
+  });
+  document.querySelectorAll('[data-ip]').forEach(el => {
+    const key = el.getAttribute('data-ip');
+    if (t[key]) el.placeholder = t[key];
+  });
+
+  renderChips();
+  renderGrid();
+  updateFab();
+  if(document.getElementById('sheet').classList.contains('on')) {
+    renderCartLines();
+  }
+}
+
+document.getElementById('lang').addEventListener('click', () => {
+  applyLang(currentLang === 'fr' ? 'ar' : 'fr');
+});
+
+// --- HELPERS ---
+function escapeHtml(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escapeAttr(s){ return escapeHtml(s).replace(/"/g,'&quot;'); }
+function formatPrice(n){ if (n === undefined || n === null || isNaN(n)) return '—'; return new Intl.NumberFormat('fr-DZ').format(n) + ' DA'; }
+
+// --- SAUVEGARDE AUTOMATIQUE ---
+const savedData = localStorage.getItem('pc_market_data');
+const state = savedData ? JSON.parse(savedData) : JSON.parse(document.getElementById('data').textContent);
+if (!state.subscribers) state.subscribers = []; // Sécurité pour les anciennes versions
+function saveState() { localStorage.setItem('pc_market_data', JSON.stringify(state)); }
+
+let cart = JSON.parse(localStorage.getItem('cart') || '{}');
+let activeCat = 'Tous';
+let searchQuery = '';
+let sortMode = '';
+
+function applyIdentity(){
+  document.getElementById('logo').src = state.logo || '';
+  document.getElementById('cover').src = state.cover || '';
+  document.getElementById('brand').textContent = state.shopName || 'PC Market';
+  document.getElementById('fname').textContent = state.shopName || '';
+}
+
+// --- ABONNEMENT WHATSAPP ---
+document.getElementById('btn-sub').addEventListener('click', () => {
+  const phoneInput = document.getElementById('sub-phone');
+  let val = phoneInput.value.replace(/\D/g, ''); // Garde seulement les chiffres
+  
+  if (val.length < 8) {
+    alert(currentLang === 'fr' ? "Numéro invalide." : "رقم غير صالح.");
+    return;
+  }
+  
+  // Formater le numéro (ajouter l'indicatif si absent, ex: 0 -> 213)
+  if (val.startsWith('0')) val = '213' + val.substring(1);
+  
+  if (!state.subscribers.includes(val)) {
+    state.subscribers.push(val);
+    saveState();
+    updateSubscribersList();
+    alert(currentLang === 'fr' ? "✅ Vous êtes abonné ! Vous recevrez nos nouveautés." : "✅ تم الاشتراك! ستصلك أخبارنا.");
+    phoneInput.value = '';
+  } else {
+    alert(currentLang === 'fr' ? "Vous êtes déjà abonné." : "أنت مشترك بالفعل.");
+  }
+});
+
+function updateSubscribersList() {
+  const countEl = document.getElementById('sub-count');
+  const listEl = document.getElementById('sub-list');
+  if (!countEl || !listEl) return;
+  
+  countEl.textContent = state.subscribers.length;
+  listEl.innerHTML = state.subscribers.map(num => `<div style="padding:4px 0; border-bottom:1px solid #dbe3ee;">📞 +${num}</div>`).join('');
+  
+  if (state.subscribers.length === 0) {
+    listEl.innerHTML = '<span style="color:#586579;">Aucun abonné pour le moment.</span>';
+  }
+}
+
+document.getElementById('btn-clear-subs').addEventListener('click', () => {
+  if (confirm('Effacer tous les abonnés ?')) {
+    state.subscribers = [];
+    saveState();
+    updateSubscribersList();
+  }
+});
+
+// --- ZOOM MULTI-IMAGES ---
+let zoomState = { photos: [], idx: 0 };
+const modal = document.getElementById('zoom-modal');
+const zoomImg = document.getElementById('zoom-img');
+const zoomCounter = document.getElementById('zoom-counter');
+
+function updateZoomView() {
+  if (zoomState.photos.length === 0) return;
+  zoomImg.src = zoomState.photos[zoomState.idx];
+  zoomCounter.textContent = `${zoomState.idx + 1} / ${zoomState.photos.length}`;
+  
+  const showNav = zoomState.photos.length > 1;
+  document.getElementById('zoom-prev').style.display = showNav ? 'grid' : 'none';
+  document.getElementById('zoom-next').style.display = showNav ? 'grid' : 'none';
+}
+
+function initZoom() {
+  document.getElementById('grid').addEventListener('click', (e) => {
+    if (e.target.tagName === 'IMG' && e.target.closest('.gallery')) {
+      const card = e.target.closest('.card');
+      const pid = card.dataset.pid;
+      const p = state.products.find(x => x.id === pid);
+      if (!p || !p.photos) return;
+      
+      zoomState.photos = p.photos;
+      zoomState.idx = parseInt(e.target.dataset.idx || 0);
+      
+      updateZoomView();
+      modal.classList.add('on');
+    }
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal || e.target.classList.contains('close-zoom')) {
+      modal.classList.remove('on');
+    }
+  });
+
+  document.getElementById('zoom-prev').addEventListener('click', (e) => {
+    e.stopPropagation();
+    zoomState.idx = (zoomState.idx - 1 + zoomState.photos.length) % zoomState.photos.length;
+    updateZoomView();
+  });
+  
+  document.getElementById('zoom-next').addEventListener('click', (e) => {
+    e.stopPropagation();
+    zoomState.idx = (zoomState.idx + 1) % zoomState.photos.length;
+    updateZoomView();
+  });
+
+  let touchStartX = 0;
+  modal.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  modal.addEventListener('touchend', (e) => {
+    if (zoomState.photos.length <= 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) {
+      zoomState.idx = (zoomState.idx + (dx < 0 ? 1 : -1) + zoomState.photos.length) % zoomState.photos.length;
+      updateZoomView();
+    }
+  }, {passive:true});
+}
+
+// --- CATALOGUE CLIENT ---
+function renderChips(){
+  const cats = ['Tous', ...new Set(state.products.map(p => p.cat).filter(Boolean))];
+  const wrap = document.getElementById('chips'); wrap.innerHTML = '';
+  cats.forEach(c => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = c;
+    b.setAttribute('aria-pressed', c === activeCat ? 'true' : 'false');
+    b.addEventListener('click', () => { activeCat = c; renderChips(); renderGrid(); });
+    wrap.appendChild(b);
+  });
+}
+
+function getFilteredProducts(){
+  let list = state.products.slice();
+  if (activeCat !== 'Tous') list = list.filter(p => p.cat === activeCat);
+  if (searchQuery.trim()) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p => (p.name||'').toLowerCase().includes(q) || (p.cat||'').toLowerCase().includes(q) || (p.desc||'').toLowerCase().includes(q));
+  }
+  if (sortMode === 'asc')  list.sort((a,b) => (a.price||0) - (b.price||0));
+  if (sortMode === 'desc') list.sort((a,b) => (b.price||0) - (a.price||0));
+  return list;
+}
+
+function renderGrid(){
+  const t = i18n[currentLang];
+  const grid = document.getElementById('grid');
+  const list = getFilteredProducts();
+  grid.innerHTML = '';
+  if (list.length === 0) { grid.innerHTML = `<p class="empty">${t.empty}</p>`; return; }
+  
+  list.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.pid = p.id;
+    const isOut = /rupture|indispo/i.test(p.stock || '');
+    
+    let visual = '';
+    if (p.photos && p.photos.length > 0) {
+      visual = `<div class="gallery"><img src="${p.photos[0]}" data-idx="0" alt="${escapeAttr(p.name)}" loading="lazy">`;
+      if (p.photos.length > 1) {
+        visual += `<button class="nav prev" type="button" aria-label="Précédent">‹</button><button class="nav next" type="button" aria-label="Suivant">›</button><div class="dots">${p.photos.map((_,i)=>`<span class="${i===0?'on':''}"></span>`).join('')}</div>`;
+      }
+      visual += `</div>`;
+    } else {
+      visual = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg>`;
+    }
+
+    card.innerHTML = `
+      <div class="shot">${visual}</div>
+      <div class="body">
+        <h3>${escapeHtml(p.name || 'PC')}</h3>
+        <p class="specs">${escapeHtml(p.desc || '')}</p>
+        <div class="meta">
+          <span class="price">${formatPrice(p.price)}</span>
+          <span class="stock ${isOut ? 'cmd' : ''}">${escapeHtml(p.stock || 'Disponible')}</span>
+        </div>
+        <button class="btn wa add-btn" type="button">${isOut ? t.cmd_btn : t.add_btn}</button>
+      </div>
+    `;
+    
+    card.querySelector('.add-btn').addEventListener('click', () => addToCart(p.id));
+    
+    const gal = card.querySelector('.gallery');
+    if (gal && p.photos.length > 1) {
+      let idx = 0;
+      const img = gal.querySelector('img');
+      const dots = gal.querySelectorAll('.dots span');
+      const update = (n) => {
+        idx = (n + p.photos.length) % p.photos.length;
+        img.src = p.photos[idx];
+        img.dataset.idx = idx;
+        dots.forEach((d,i)=>d.classList.toggle('on', i===idx));
+      };
+      gal.querySelector('.prev').addEventListener('click', (e) => { e.stopPropagation(); update(idx-1); });
+      gal.querySelector('.next').addEventListener('click', (e) => { e.stopPropagation(); update(idx+1); });
+      let sx = 0;
+      gal.addEventListener('touchstart', (e)=>{ sx = e.touches[0].clientX; }, {passive:true});
+      gal.addEventListener('touchend', (e)=>{ const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) update(idx + (dx < 0 ? 1 : -1)); }, {passive:true});
+    }
+    grid.appendChild(card);
+  });
+}
+
+// --- PANIER ---
+function saveCart(){ localStorage.setItem('cart', JSON.stringify(cart)); }
+function cartCount(){ return Object.values(cart).reduce((a,b) => a + b, 0); }
+function cartTotal(){ return Object.entries(cart).reduce((sum, [id, qty]) => { const p = state.products.find(x => x.id === id); return sum + (p ? (p.price||0) * qty : 0); }, 0); }
+function addToCart(id){ cart[id] = (cart[id] || 0) + 1; saveCart(); updateFab(); flashFab(); }
+function changeQty(id, delta){ cart[id] = (cart[id] || 0) + delta; if (cart[id] <= 0) delete cart[id]; saveCart(); updateFab(); renderCartLines(); }
+function updateFab(){ const t = i18n[currentLang]; const n = cartCount(); const fab = document.getElementById('fab'); fab.textContent = `${t.sel} (${n})`; fab.hidden = n === 0; }
+function flashFab(){ const f = document.getElementById('fab'); f.style.transform = 'scale(1.08)'; setTimeout(() => f.style.transform = '', 180); }
+function renderCartLines(){
+  const t = i18n[currentLang];
+  const wrap = document.getElementById('lines'); wrap.innerHTML = '';
+  const entries = Object.entries(cart);
+  if (entries.length === 0) wrap.innerHTML = `<p class="note">${t.cart_empty}</p>`;
+  entries.forEach(([id, qty]) => {
+    const p = state.products.find(x => x.id === id); if (!p) return;
+    const line = document.createElement('div'); line.className = 'line';
+    line.innerHTML = `<div><b>${escapeHtml(p.name)}</b><span class="note">${formatPrice(p.price)}</span></div><div class="qty"><button type="button" data-act="minus">−</button><span>${qty}</span><button type="button" data-act="plus">+</button></div>`;
+    line.querySelector('[data-act="minus"]').onclick = () => changeQty(id, -1);
+    line.querySelector('[data-act="plus"]').onclick  = () => changeQty(id, +1);
+    wrap.appendChild(line);
+  });
+  document.getElementById('total').textContent = formatPrice(cartTotal());
+}
+
+const sheet = document.getElementById('sheet');
+document.getElementById('fab').addEventListener('click', () => { renderCartLines(); sheet.classList.add('on'); });
+document.getElementById('close').addEventListener('click', () => sheet.classList.remove('on'));
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.classList.remove('on'); });
+
+// --- GEOLOCALISATION ---
+document.getElementById('btn-gps').addEventListener('click', () => {
+  const t = i18n[currentLang];
+  const status = document.getElementById('gps-status');
+  const adrField = document.getElementById('adr');
+  
+  if (!navigator.geolocation) {
+    status.textContent = "La géolocalisation n'est pas supportée.";
+    status.style.color = 'var(--red)';
+    return;
+  }
+  
+  status.textContent = t.gps_loading;
+  status.style.color = 'var(--g2)';
+  
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const lat = pos.coords.latitude.toFixed(6);
+      const lon = pos.coords.longitude.toFixed(6);
+      const mapLink = `https://www.google.com/maps?q=${lat},${lon}`;
+      const currentVal = adrField.value.trim();
+      adrField.value = (currentVal ? currentVal + ' ' : '') + `[GPS: ${lat}, ${lon}] ${mapLink}`;
+      status.textContent = "✓ Position ajoutée à l'adresse !";
+      status.style.color = '#12805c';
+      setTimeout(() => { status.textContent = ''; }, 4000);
+    },
+    (err) => {
+      status.textContent = t.gps_err + " " + err.message;
+      status.style.color = 'var(--red)';
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+});
+
+// --- ENVOI WHATSAPP ---
+document.getElementById('send').addEventListener('click', () => {
+  const t = i18n[currentLang];
+  const ferr = document.getElementById('ferr'); ferr.textContent = '';
+  const nom = document.getElementById('nom').value.trim(), prenom = document.getElementById('prenom').value.trim(), tel = document.getElementById('tel').value.trim(), adr = document.getElementById('adr').value.trim();
+  
+  if (!nom || !prenom || !tel || !adr) { ferr.textContent = t.err_all; return; }
+  if (!/^[0-9+\s]{8,}$/.test(tel)) { ferr.textContent = t.err_tel; return; }
+  if (cartCount() === 0) { ferr.textContent = t.err_cart; return; }
+  
+  const lines = [`${t.msg_hello} ${state.shopName || ''},`, '', t.msg_res];
+  Object.entries(cart).forEach(([id, qty]) => { const p = state.products.find(x => x.id === id); if (!p) return; lines.push(`• ${p.name} × ${qty} — ${formatPrice((p.price||0) * qty)}`); });
+  lines.push('', `${t.msg_total} ${formatPrice(cartTotal())}`, '', t.msg_coord, `${t.msg_name} ${nom} ${prenom}`, `${t.msg_tel} ${tel}`, `${t.msg_addr} ${adr}`);
+  
+  lines.push('', '-------------------------', '', `🌟 ${t.msg_thanks}`, `${t.msg_wait}`, `${t.msg_confirm}`);
+
+  const wa = (state.whatsapp || '').replace(/\D/g, '');
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+
+  const successMsg = document.getElementById('success-msg');
+  successMsg.textContent = t.success_text;
+  successMsg.classList.add('on');
+  setTimeout(() => { successMsg.classList.remove('on'); }, 5000);
+});
+
+document.getElementById('q').addEventListener('input', (e) => { searchQuery = e.target.value; renderGrid(); });
+document.getElementById('sort').addEventListener('change', (e) => { sortMode = e.target.value; renderGrid(); });
+
+// --- COMPRESSION IMAGES ---
+function compressImage(file, opts = {}) {
+  const { maxW = 900, maxH = 900, quality = 0.82 } = opts;
+  return new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('Fichier non image'));
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > maxW || height > maxH) { const ratio = Math.min(maxW / width, maxH / height); width = Math.round(width * ratio); height = Math.round(height * ratio); }
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); ctx.drawImage(img, 0, 0, width, height);
+      resolve(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image illisible')); };
+    img.src = url;
+  });
+}
+
+// --- ADMIN ---
+function openAdmin(){ document.getElementById('admin').hidden = false; document.getElementById('shopname').value = state.shopName || ''; document.getElementById('shopwa').value = state.whatsapp || ''; updateSubscribersList(); renderAdmin(); }
+document.querySelector('a[href="#admin"]').addEventListener('click', (e) => { e.preventDefault(); if (sessionStorage.getItem('admin') === '1') openAdmin(); else { document.getElementById('login').hidden = false; document.getElementById('lpw').focus(); } });
+document.getElementById('lgo').addEventListener('click', () => {
+  if (document.getElementById('lpw').value === (state.password || 'admin123')) { sessionStorage.setItem('admin', '1'); document.getElementById('login').hidden = true; document.getElementById('lerr').textContent = ''; document.getElementById('lpw').value = ''; openAdmin(); }
+  else document.getElementById('lerr').textContent = 'Mot de passe incorrect / كلمة مرور خاطئة';
+});
+document.getElementById('lcancel').addEventListener('click', () => document.getElementById('login').hidden = true);
+document.getElementById('aclose').addEventListener('click', () => document.getElementById('admin').hidden = true);
+
+function renderAdmin(){
+  const wrap = document.getElementById('alist'); wrap.innerHTML = '';
+  state.products.forEach((p, idx) => {
+    const row = document.createElement('div'); row.className = 'arow';
+    row.innerHTML = `
+      <label>Nom <input class="field p-name" value="${escapeAttr(p.name||'')}"></label>
+      <label>Prix (DA) <input class="field p-price" type="number" value="${p.price||0}"></label>
+      <label>Catégorie <input class="field p-cat" value="${escapeAttr(p.cat||'')}"></label>
+      <label>Stock <input class="field p-stock" value="${escapeAttr(p.stock||'')}"></label>
+      <label style="grid-column:1/-1">Description <textarea class="field p-desc">${escapeHtml(p.desc||'')}</textarea></label>
+      <div class="prow" style="grid-column:1/-1">
+        <div class="p-thumbs" style="display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1"></div>
+        <input type="file" accept="image/*" multiple class="p-photos">
+        <button class="btn alt p-del" type="button">Supprimer</button>
+        <span class="p-info"></span>
+      </div>
+    `;
+    
+    row.querySelector('.p-name').addEventListener('input', e => { p.name = e.target.value; saveState(); });
+    row.querySelector('.p-price').addEventListener('input', e => { p.price = +e.target.value; saveState(); });
+    row.querySelector('.p-cat').addEventListener('input', e => { p.cat = e.target.value; saveState(); renderChips(); });
+    row.querySelector('.p-stock').addEventListener('input', e => { p.stock = e.target.value; saveState(); });
+    row.querySelector('.p-desc').addEventListener('input', e => { p.desc = e.target.value; saveState(); });
+
+    const thumbsWrap = row.querySelector('.p-thumbs');
+    function renderThumbs(){
+      thumbsWrap.innerHTML = '';
+      (p.photos||[]).forEach((src, i) => {
+        const w = document.createElement('div'); w.style.cssText = 'position:relative;display:inline-block';
+        w.innerHTML = `<img class="thumb" src="${src}" alt=""><button type="button" class="rm" style="position:absolute;top:-6px;right:-6px;background:#c8102e;color:#fff;border:0;border-radius:50%;width:18px;height:18px;font-size:12px;cursor:pointer;line-height:1">×</button>`;
+        w.querySelector('.rm').onclick = () => { p.photos.splice(i,1); renderThumbs(); saveState(); renderGrid(); };
+        thumbsWrap.appendChild(w);
+      });
+    }
+    renderThumbs();
+
+    row.querySelector('.p-photos').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files); if (!files.length) return;
+      const info = row.querySelector('.p-info'); p.photos = p.photos || [];
+      for (const file of files) {
+        if (file.size > 10 * 1024 * 1024) { alert(file.name + ' trop lourde (max 10 Mo)'); continue; }
+        info.textContent = 'Compression...';
+        try { 
+          const dataUrl = await compressImage(file, { maxW: 900, maxH: 900, quality: 0.82 }); 
+          p.photos.push(dataUrl); 
+        } catch (err) { alert('Erreur : ' + err.message); }
+      }
+      info.textContent = p.photos.length + ' photo(s)'; info.style.color = '#12805c'; 
+      renderThumbs(); 
+      saveState();
+      renderGrid();
+      e.target.value = '';
+    });
+
+    row.querySelector('.p-del').addEventListener('click', () => {
+      if (confirm('Supprimer ce produit ?')) { 
+        state.products.splice(idx, 1); 
+        saveState(); 
+        renderAdmin(); 
+        renderChips(); 
+        renderGrid(); 
+      }
+    });
+    wrap.appendChild(row);
+  });
+}
+
+document.getElementById('aadd').addEventListener('click', () => { 
+  state.products.push({ id: 'p' + Date.now(), name: 'Nouveau PC', price: 0, cat: 'Autre', stock: 'Disponible', desc: '', photos: [] }); 
+  saveState();
+  renderAdmin(); 
+  renderChips();
+  renderGrid();
+  const list = document.getElementById('alist'); 
+  if (list.lastElementChild) list.lastElementChild.scrollIntoView({behavior:'smooth'}); 
+});
+
+document.getElementById('logoin').addEventListener('change', async (e) => { 
+  const f = e.target.files[0]; if (!f) return; 
+  if (f.size > 5 * 1024 * 1024) { alert('Logo trop lourd (max 5 Mo).'); e.target.value = ''; return; } 
+  try { 
+    const dataUrl = await compressImage(f, { maxW: 200, maxH: 200, quality: 0.85 }); 
+    state.logo = dataUrl; 
+    document.getElementById('logo').src = dataUrl; 
+    saveState();
+  } catch (err) { alert('Erreur : ' + err.message); } 
+  e.target.value = ''; 
+});
+
+document.getElementById('coverin').addEventListener('change', async (e) => { 
+  const f = e.target.files[0]; if (!f) return; 
+  if (f.size > 10 * 1024 * 1024) { alert('Couverture trop lourde (max 10 Mo).'); e.target.value = ''; return; } 
+  try { 
+    const dataUrl = await compressImage(f, { maxW: 1400, maxH: 900, quality: 0.82 }); 
+    state.cover = dataUrl; 
+    document.getElementById('cover').src = dataUrl; 
+    saveState();
+  } catch (err) { alert('Erreur : ' + err.message); } 
+  e.target.value = ''; 
+});
+
+document.getElementById('shopname').addEventListener('input', e => { 
+  state.shopName = e.target.value; 
+  document.getElementById('brand').textContent = state.shopName; 
+  document.getElementById('fname').textContent = state.shopName; 
+  saveState();
+});
+document.getElementById('shopwa').addEventListener('input', e => { 
+  state.whatsapp = e.target.value.replace(/\D/g, ''); 
+  saveState();
+});
+document.getElementById('newpw').addEventListener('input', e => { 
+  if (e.target.value.length >= 4) { state.password = e.target.value; saveState(); }
+});
+
+document.getElementById('adl').addEventListener('click', () => {
+  const json = JSON.stringify(state);
+  let html = document.documentElement.outerHTML;
+  html = html.replace(/<script type="application\/json" id="data">[\s\S]*?<\/script>/, `<script type="application/json" id="data">${json}<\/script>`);
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click(); URL.revokeObjectURL(url);
+});
+
+// INIT
+(function init(){ 
+  applyIdentity(); 
+  applyLang('fr');
+  updateFab();
+  initZoom();
+})();
+</script>
+</body>
+</html>
