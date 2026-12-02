@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Market Algérie</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #172033;
+      background: #f4f7fb;
+    }
+    header {
+      padding: 24px 6%;
+      color: white;
+      background: #102a43;
+    }
+    header h1 { margin: 0 0 8px; }
+    header p { margin: 0; color: #d9e2ec; }
+    main { max-width: 1100px; margin: auto; padding: 28px 18px; }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .card {
+      padding: 18px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 4px 16px #102a4312;
+    }
+    .picture {
+      height: 145px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #eaf1f8;
+      font-size: 56px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .price { color: #087f5b; font-size: 20px; font-weight: bold; }
+    button, .button {
+      display: inline-block;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #087f5b;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover, .button:hover { background: #066b4d; }
+    .secondary { background: #334e68; }
+    #cart { margin-top: 28px; }
+    .empty { color: #52606d; }
+    footer { padding: 24px; text-align: center; color: #52606d; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PC Market Algérie</h1>
+    <p>Ordinateurs et matériel informatique</p>
+  </header>
+
+  <main>
+    <div class="bar">
+      <div>
+        <h2>Nos ordinateurs</h2>
+        <p>Choisissez un produit et contactez-nous pour commander.</p>
+      </div>
+      <a class="button secondary" href="admin.html">Administration</a>
+    </div>
+
+    <section id="products" class="grid" aria-live="polite"></section>
+
+    <section id="cart" class="card">
+      <h2>Mon panier <span id="cart-count">(0)</span></h2>
+      <div id="cart-items" class="empty">Votre panier est vide.</div>
+      <p id="cart-total"><strong>Total : 0 DA</strong></p>
+      <button id="order-button" type="button">Commander par WhatsApp</button>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> PC Market Algérie</footer>
+
+  <script>
+    // Numéro fourni : 0033695 11 22 54, au format international WhatsApp.
+    const WHATSAPP_NUMBER = "33695112254";
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "elitebook-830-g6",
+        name: "HP EliteBook 830 G6",
+        price: 57000,
+        description: "Caractéristiques à compléter. Contactez-nous pour plus d’informations."
+      }
+    ];
+
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("pcmarket_products"));
+        return Array.isArray(saved) ? saved : DEFAULT_PRODUCTS;
+      } catch {
+        return DEFAULT_PRODUCTS;
+      }
+    }
+
+    let products = loadProducts();
+    let cart = [];
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function formatPrice(value) {
+      return Number(value).toLocaleString("fr-FR") + " DA";
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+
+      if (products.length === 0) {
+        container.innerHTML = '<p class="empty">Aucun produit pour le moment.</p>';
+        return;
+      }
+
+      container.innerHTML = products.map(product => `
+        <article class="card">
+          <div class="picture" aria-hidden="true">💻</div>
+          <h3>${escapeHTML(product.name)}</h3>
+          <p>${escapeHTML(product.description || "Contactez-nous pour plus d’informations.")}</p>
+          <p class="price">${formatPrice(product.price)}</p>
+          <button type="button" data-add="${escapeHTML(product.id)}">
+            Ajouter au panier
+          </button>
+        </article>
+      `).join("");
+
+      container.querySelectorAll("[data-add]").forEach(button => {
+        button.addEventListener("click", () => addToCart(button.dataset.add));
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      if (product) {
+        cart.push(product);
+        renderCart();
+      }
+    }
+
+    function renderCart() {
+      const items = document.getElementById("cart-items");
+      document.getElementById("cart-count").textContent = `(${cart.length})`;
+
+      if (cart.length === 0) {
+        items.textContent = "Votre panier est vide.";
+        document.getElementById("cart-total").innerHTML = "<strong>Total : 0 DA</strong>";
+        return;
+      }
+
+      items.innerHTML = cart.map(item =>
+        `<p>${escapeHTML(item.name)} — ${formatPrice(item.price)}</p>`
+      ).join("");
+
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      document.getElementById("cart-total").innerHTML =
+        `<strong>Total : ${formatPrice(total)}</strong>`;
+    }
+
+    document.getElementById("order-button").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Votre panier est vide.");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      const lines = cart.map(item => `- ${item.name} : ${formatPrice(item.price)}`);
+      const message = [
+        "Bonjour, je souhaite commander :",
+        ...lines,
+        `Total : ${formatPrice(total)}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
