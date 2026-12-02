@@ -286,7 +286,7 @@ html[lang=ar] h1{line-height:1.25}
 {
   "shopName": "PC Market Algerie",
   "whatsapp": "33695112254",
-  "password": "admin123",
+  "password": "",
   "logo": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='50' fill='%231a7bff'/><text x='50' y='62' text-anchor='middle' font-size='34' font-family='system-ui' font-weight='800' fill='white'>PC</text></svg>",
   "cover": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'><rect width='1200' height='700' fill='%231a7bff'/><text x='600' y='340' text-anchor='middle' font-size='80' font-family='system-ui' font-weight='800' fill='white'>PC PORTABLES</text><text x='600' y='420' text-anchor='middle' font-size='36' font-family='system-ui' fill='white'>Haute performance - Garantie - Livraison</text></svg>",
   "products": [
@@ -708,7 +708,7 @@ function compressImage(file, opts = {}) {
 function openAdmin(){ document.getElementById('admin').hidden = false; document.getElementById('shopname').value = state.shopName || ''; document.getElementById('shopwa').value = state.whatsapp || ''; updateSubscribersList(); renderAdmin(); }
 document.querySelector('a[href="#admin"]').addEventListener('click', (e) => { e.preventDefault(); if (sessionStorage.getItem('admin') === '1') openAdmin(); else { document.getElementById('login').hidden = false; document.getElementById('lpw').focus(); } });
 document.getElementById('lgo').addEventListener('click', () => {
-  if (document.getElementById('lpw').value === (state.password || 'admin123')) { sessionStorage.setItem('admin', '1'); document.getElementById('login').hidden = true; document.getElementById('lerr').textContent = ''; document.getElementById('lpw').value = ''; openAdmin(); }
+  if (document.getElementById('lpw').value === (state.password || '')) { sessionStorage.setItem('admin', '1'); document.getElementById('login').hidden = true; document.getElementById('lerr').textContent = ''; document.getElementById('lpw').value = ''; openAdmin(); }
   else document.getElementById('lerr').textContent = 'Mot de passe incorrect / كلمة مرور خاطئة';
 });
 document.getElementById('lcancel').addEventListener('click', () => document.getElementById('login').hidden = true);
